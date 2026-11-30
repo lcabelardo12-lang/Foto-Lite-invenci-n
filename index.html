@@ -43,6 +43,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 .lock-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0}
 .lock-btn{background:#334155;border:2px solid #475569;color:#94a3b8;padding:8px 16px;border-radius:10px;font-size:.85em;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
 .lock-btn.active{background:#1e3a5f;border-color:#3b82f6;color:#60a5fa}
+.select-field{width:100%;padding:12px;background:#0f172a;border:2px solid #334155;border-radius:12px;color:#f1f5f9;font-size:.9em;font-weight:600;outline:none;cursor:pointer}
 .preview-box{background:#0f172a;border-radius:14px;padding:16px;border:1px solid #334155}
 .preview-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)}
 .preview-row:last-child{border:none}
@@ -106,24 +107,32 @@ canvas{display:none}
 <button class="quick-btn" onclick="setRapido(300,210)">300×210</button>
 <button class="quick-btn" onclick="setRapido(400,280)">400×280</button>
 <button class="quick-btn" onclick="setRapido(600,420)">600×420</button>
-<button class="quick-btn" onclick="setRapido(800,560)">800×560</button>
+<button class="quick-btn" onclick="setRapido(800,500)">800×500</button>
 </div>
 
 <div class="input-group">
 <div class="input-row">
 <div style="flex:1">
 <div class="input-label"><span>Ancho (px)</span></div>
-<input type="number" class="input-field" id="inputAncho" value="400" min="50" max="3000" oninput="cambioAncho()">
+<input type="number" class="input-field" id="inputAncho" value="800" min="50" max="3000" oninput="cambioAncho()">
 </div>
 <div style="flex:0;align-self:flex-end;padding-bottom:16px">
 <button class="lock-btn" id="btnLock" onclick="toggleLock()"></button>
 </div>
 <div style="flex:1">
 <div class="input-label"><span>Alto (px)</span></div>
-<input type="number" class="input-field" id="inputAlto" value="280" min="50" max="3000" oninput="cambioAlto()">
+<input type="number" class="input-field" id="inputAlto" value="500" min="50" max="3000" oninput="cambioAlto()">
 </div>
 </div>
 <div style="text-align:center;margin-top:4px;font-size:.75em;color:#64748b" id="lockLabel">Proporción libre</div>
+</div>
+
+<div class="input-group">
+<div class="input-label"><span>Modo de ajuste</span></div>
+<select class="select-field" id="selectModo">
+<option value="fit" selected>Rellenar blanco (sin deformar)</option>
+<option value="stretch">Estirar / Deformar</option>
+</select>
 </div>
 
 <div class="input-group">
@@ -142,7 +151,7 @@ canvas{display:none}
 <div class="preview-box">
 <div class="preview-row">
 <span class="preview-label">Dimensiones nuevas</span>
-<span class="preview-val blue" id="pvDimensiones">400 x 280</span>
+<span class="preview-val blue" id="pvDimensiones">800 x 500</span>
 </div>
 <div class="preview-row">
 <span class="preview-label">Peso original</span>
@@ -240,7 +249,7 @@ label.textContent = 'Proporción libre';
 }
 
 function cambioAncho() {
-var w = parseInt(document.getElementById('inputAncho').value) || 400;
+var w = parseInt(document.getElementById('inputAncho').value) || 800;
 if (propBloqueada && imgOriginal) {
 var ratio = imgOriginal.height / imgOriginal.width;
 document.getElementById('inputAlto').value = Math.round(w * ratio);
@@ -249,7 +258,7 @@ recalcular();
 }
 
 function cambioAlto() {
-var h = parseInt(document.getElementById('inputAlto').value) || 280;
+var h = parseInt(document.getElementById('inputAlto').value) || 500;
 if (propBloqueada && imgOriginal) {
 var ratio = imgOriginal.width / imgOriginal.height;
 document.getElementById('inputAncho').value = Math.round(h * ratio);
@@ -264,8 +273,8 @@ recalcular();
 }
 
 function recalcular() {
-var w = parseInt(document.getElementById('inputAncho').value) || 400;
-var h = parseInt(document.getElementById('inputAlto').value) || 280;
+var w = parseInt(document.getElementById('inputAncho').value) || 800;
+var h = parseInt(document.getElementById('inputAlto').value) || 500;
 document.getElementById('pvDimensiones').textContent = w + ' x ' + h + ' px';
 if (!imgOriginal) return;
 var pesoEstimado = fileOriginal * (w * h) / (imgOriginal.width * imgOriginal.height) * (calidadActual / 100);
@@ -286,8 +295,9 @@ btn.disabled = true;
 setTimeout(function() {
 var canvas = document.getElementById('canvas');
 var ctx = canvas.getContext('2d');
-var w = parseInt(document.getElementById('inputAncho').value) || 400;
-var h = parseInt(document.getElementById('inputAlto').value) || 280;
+var w = parseInt(document.getElementById('inputAncho').value) || 800;
+var h = parseInt(document.getElementById('inputAlto').value) || 500;
+var modo = document.getElementById('selectModo').value;
 
 canvas.width = w;
 canvas.height = h;
@@ -295,7 +305,20 @@ canvas.height = h;
 ctx.imageSmoothingEnabled = true;
 ctx.imageSmoothingQuality = 'high';
 
-ctx.drawImage(imgOriginal, 0, 0, w, h);
+if (modo === 'fit') {
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, w, h);
+    
+    var scale = Math.min(w / imgOriginal.width, h / imgOriginal.height);
+    var nw = imgOriginal.width * scale;
+    var nh = imgOriginal.height * scale;
+    var dx = (w - nw) / 2;
+    var dy = (h - nh) / 2;
+    
+    ctx.drawImage(imgOriginal, dx, dy, nw, nh);
+} else {
+    ctx.drawImage(imgOriginal, 0, 0, w, h);
+}
 
 canvas.toBlob(function(blob) {
 var a = document.createElement('a');
@@ -330,8 +353,8 @@ document.getElementById('resultBox').style.display = 'none';
 document.getElementById('sliderCalidad').value = 100;
 calidadActual = 100;
 document.getElementById('valCalidad').textContent = '100%';
-document.getElementById('inputAncho').value = 400;
-document.getElementById('inputAlto').value = 280;
+document.getElementById('inputAncho').value = 800;
+document.getElementById('inputAlto').value = 500;
 propBloqueada = false;
 document.getElementById('btnLock').classList.remove('active');
 document.getElementById('btnLock').textContent = '';
