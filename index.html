@@ -2,423 +2,353 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Foto Lite</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Foto DUAVA</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#F5F0EB">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;min-height:100vh;padding:0;overflow-x:hidden}
-.app-header{background:linear-gradient(135deg,#1e293b,#0f172a);padding:24px 20px 20px;text-align:center;border-bottom:1px solid rgba(255,255,255,.06)}
-.app-logo{width:48px;height:48px;background:linear-gradient(135deg,#60a5fa,#3b82f6);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:1.5em;color:white;font-weight:bold}
-.app-title{font-size:1.6em;font-weight:800;color:#f1f5f9;letter-spacing:1px}
-.app-sub{font-size:.8em;color:#64748b;margin-top:4px}
+body{font-family:'Inter',sans-serif;background:#F5F0EB;min-height:100vh;overflow-x:hidden;color:#3D2E1F}
+
+.header{background:#8B7355;padding:20px;text-align:center;color:#fff}
+.header h1{font-size:1.5rem;font-weight:800;letter-spacing:1px}
+.header p{font-size:.8rem;opacity:.85;margin-top:2px}
+
 .container{padding:16px;max-width:420px;margin:0 auto}
-.card{background:#1e293b;border-radius:18px;padding:20px;margin-bottom:14px;border:1px solid rgba(255,255,255,.06)}
-.card-title{font-size:.85em;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px}
-.drop-zone{border:2px dashed #334155;border-radius:16px;padding:48px 20px;text-align:center;cursor:pointer;transition:all .3s;background:rgba(59,130,246,.03)}
-.drop-zone.active{border-color:#3b82f6;background:rgba(59,130,246,.08)}
-.drop-icon{font-size:3.5em;margin-bottom:12px}
-.drop-text{font-size:1.05em;color:#e2e8f0;font-weight:600}
-.drop-sub{font-size:.8em;color:#64748b;margin-top:6px}
+
+.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 2px 12px rgba(139,115,85,.08)}
+.card-title{font-size:.82rem;font-weight:700;color:#8B7355;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px}
+
+.drop-zone{border:2.5px dashed #D4C5B2;border-radius:14px;padding:40px 20px;text-align:center;cursor:pointer;transition:all .3s;background:#FAF8F5}
+.drop-zone:active{border-color:#8B7355;background:#F5F0EB}
+.drop-icon{font-size:3rem;margin-bottom:10px}
+.drop-text{font-size:1rem;color:#5D4E37;font-weight:600}
+.drop-sub{font-size:.75rem;color:#B5AFA8;margin-top:4px}
+
 .preview-wrap{position:relative;display:none}
-.preview-img{width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:#0f172a}
-.preview-close{position:absolute;top:8px;right:8px;background:rgba(15,23,42,.85);color:#94a3b8;border:1px solid #334155;width:32px;height:32px;border-radius:50%;font-size:1.2em;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.input-group{margin-bottom:16px}
-.input-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.input-label span:first-child{font-size:.85em;color:#94a3b8;font-weight:600}
-.input-label span:last-child{font-size:1.1em;font-weight:800;color:#60a5fa}
-.input-row{display:flex;gap:12px}
+.preview-img{width:100%;max-height:200px;object-fit:contain;border-radius:12px;background:#F5F0EB}
+.preview-close{position:absolute;top:8px;right:8px;background:#fff;color:#8B7355;border:1.5px solid #D4C5B2;width:32px;height:32px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+.canvas-wrap{background:#FAF8F5;border:1.5px solid #E8DDD0;border-radius:14px;padding:12px;margin-bottom:16px;display:none}
+.canvas-wrap canvas{width:100%;height:auto;border-radius:10px;display:block;touch-action:none}
+
+.quick-row{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.quick-btn{flex:1;min-width:80px;padding:10px 8px;border:1.5px solid #D4C5B2;background:#FAF8F5;border-radius:10px;font-size:.72rem;font-weight:600;color:#8B7355;cursor:pointer;text-align:center;font-family:'Inter',sans-serif;transition:all .15s}
+.quick-btn.active{background:#8B7355;border-color:#8B7355;color:#fff}
+
+.input-group{margin-bottom:14px}
+.input-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.input-label span:first-child{font-size:.82rem;color:#7A6B5A;font-weight:600}
+.input-label span:last-child{font-size:.95rem;font-weight:800;color:#8B7355}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.input-field{flex:1;padding:14px 16px;background:#0f172a;border:2px solid #334155;border-radius:12px;color:#f1f5f9;font-size:1.1em;font-weight:600;text-align:center;outline:none;transition:border .2s}
-.input-field:focus{border-color:#3b82f6}
-.lock-btn{background:#334155;border:2px solid #475569;color:#94a3b8;padding:8px 14px;border-radius:10px;font-size:.85em;font-weight:600;cursor:pointer}
-.lock-btn.active{background:#1e3a5f;border-color:#3b82f6;color:#60a5fa}
-.select-field{width:100%;padding:12px;background:#0f172a;border:2px solid #334155;border-radius:12px;color:#f1f5f9;font-size:.9em;font-weight:600;outline:none;cursor:pointer}
-.check-row{display:flex;align-items:center;gap:10px;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px 14px;margin-bottom:16px;cursor:pointer}
-.check-row input{width:18px;height:18px;accent-color:#3b82f6;cursor:pointer}
-.check-row label{color:#e2e8f0;font-size:.9em;font-weight:600;cursor:pointer;flex:1}
-input[type=range]{width:100%;height:6px;-webkit-appearance:none;background:#334155;border-radius:3px;outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;background:#3b82f6;border-radius:50%;border:3px solid #1e293b;cursor:pointer}
-.preview-box{background:#0f172a;border-radius:14px;padding:16px;border:1px solid #334155}
-.preview-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)}
-.preview-row:last-child{border:none}
-.preview-label{font-size:.8em;color:#64748b}
-.preview-val{font-size:1em;font-weight:700;color:#e2e8f0}
-.preview-val.blue{color:#60a5fa}
-.preview-val.green{color:#34d399}
-.preview-val.yellow{color:#fbbf24}
-.btn{width:100%;padding:16px;border:none;border-radius:14px;font-size:1.05em;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px}
-.btn-primary{background:linear-gradient(135deg,#3b82f6,#2563eb);color:white}
-.btn-primary:disabled{background:#334155;color:#64748b;cursor:not-allowed}
-.btn-reset{background:transparent;color:#64748b;border:1px solid #334155;margin-top:10px;font-size:.9em}
-.result-box{display:none;text-align:center;padding:20px;background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(52,211,153,.08));border:1px solid rgba(59,130,246,.15);border-radius:16px;margin-top:14px}
-.result-title{font-size:1.3em;font-weight:800;color:#f1f5f9;margin:8px 0 4px}
-.result-detail{font-size:.85em;color:#94a3b8;line-height:1.6}
-.result-stats{display:flex;gap:8px;margin:14px 0}
-.stat-box{flex:1;background:rgba(15,23,42,.5);border-radius:12px;padding:12px 8px;border:1px solid #334155}
-.stat-num{font-size:1.3em;font-weight:800;color:#60a5fa}
-.stat-label{font-size:.65em;color:#64748b;margin-top:2px}
-.hidden{display:none}
-.spinner{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.2);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}
+.input-field{width:100%;padding:12px;background:#FAF8F5;border:1.5px solid #D4C5B2;border-radius:10px;color:#3D2E1F;font-size:1rem;font-weight:600;text-align:center;outline:none;font-family:'Inter',sans-serif}
+.input-field:focus{border-color:#8B7355}
+
+input[type=range]{width:100%;height:6px;-webkit-appearance:none;background:#E8DDD0;border-radius:3px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;background:#8B7355;border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:0 2px 6px rgba(139,115,85,.3)}
+
+.btn{width:100%;padding:16px;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:scale(.98)}
+.btn-main{background:#8B7355;color:#fff}
+.btn-main:disabled{background:#D4C5B2;color:#B5AFA8;cursor:not-allowed}
+.btn-sec{background:#fff;color:#8B7355;border:1.5px solid #D4C5B2;margin-top:8px;font-size:.88rem}
+.btn-white{background:#fff;color:#8B7355;border:2px solid #8B7355}
+
+.weight-box{background:#FAF8F5;border:1.5px solid #E8DDD0;border-radius:12px;padding:14px;margin:12px 0}
+.weight-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.weight-label{font-size:.78rem;color:#7A6B5A}
+.weight-val{font-size:.95rem;font-weight:700;color:#3D2E1F}
+.weight-val.good{color:#5D8B5E}
+.weight-val.warn{color:#B8860B}
+
+.pencil-row{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.pencil-btn{padding:10px 18px;border:2px solid #D4C5B2;background:#fff;border-radius:10px;font-size:.82rem;font-weight:600;color:#8B7355;cursor:pointer;font-family:'Inter',sans-serif}
+.pencil-btn.active{background:#8B7355;color:#fff;border-color:#8B7355}
+
+.result-box{display:none;text-align:center;padding:20px;background:#F0F5F0;border:1.5px solid #C5D5C5;border-radius:14px;margin-top:12px}
+.result-title{font-size:1.15rem;font-weight:800;color:#3D2E1F;margin-bottom:4px}
+.result-detail{font-size:.82rem;color:#7A6B5A}
+
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-canvas{display:none}
-.separator{height:1px;background:#334155;margin:16px 0}
-.quick-row{display:flex;gap:6px;margin:8px 0}
-.quick-btn{flex:1;padding:10px 6px;border:2px solid #334155;background:transparent;border-radius:10px;font-size:.75em;font-weight:600;color:#94a3b8;cursor:pointer;text-align:center}
-.quick-btn.active{background:#1e3a5f;border-color:#3b82f6;color:#60a5fa}
+
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 
-<div class="app-header">
-  <div class="app-logo">FL</div>
-  <div class="app-title">Foto Lite</div>
-  <div class="app-sub">Redimensiona sin perder calidad</div>
+<div class="header">
+<h1>DUAVA Foto</h1>
+<p>Editor de fotos para catálogo</p>
 </div>
 
 <div class="container">
 
-  <div class="card">
-    <div class="card-title">1. Seleccionar foto</div>
-    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
-      <div class="drop-icon"></div>
-      <div class="drop-text">Toca para elegir tu foto</div>
-      <div class="drop-sub">JPG · PNG · WEBP</div>
-    </div>
-    <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="cargarFoto(this)">
-    <div class="preview-wrap" id="previewWrap">
-      <button type="button" class="preview-close" onclick="resetear()">&times;</button>
-      <img class="preview-img" id="previewImg">
-    </div>
-  </div>
-
-  <div class="card hidden" id="panelAjustes">
-    <div class="card-title">2. Ajustar dimensiones y fondo</div>
-
-    <div class="quick-row">
-      <button type="button" class="quick-btn" onclick="setRapido(2048,2048,this)">2048×2048</button>
-      <button type="button" class="quick-btn active" onclick="setRapido(2350,2350,this)">2350×2350</button>
-      <button type="button" class="quick-btn" onclick="setRapido(600,420,this)">600×420</button>
-      <button type="button" class="quick-btn" onclick="setRapido(800,500,this)">800×500</button>
-    </div>
-
-    <div class="input-group">
-      <div class="input-row">
-        <div style="flex:1">
-          <div class="input-label"><span>Ancho (px)</span></div>
-          <input type="number" class="input-field" id="inputAncho" value="2350" min="50" max="5000" oninput="cambioAncho()">
-        </div>
-        <button type="button" class="lock-btn" id="btnLock" onclick="toggleLock()"></button>
-        <div style="flex:1">
-          <div class="input-label"><span>Alto (px)</span></div>
-          <input type="number" class="input-field" id="inputAlto" value="2350" min="50" max="5000" oninput="cambioAlto()">
-        </div>
-      </div>
-      <div style="text-align:center;margin-top:4px;font-size:.75em;color:#64748b" id="lockLabel">Proporción libre</div>
-    </div>
-
-    <div class="input-group">
-      <div class="input-label"><span>Modo de ajuste</span></div>
-      <select class="select-field" id="selectModo" onchange="recalcular()">
-        <option value="fit" selected>Rellenar blanco (sin deformar)</option>
-        <option value="stretch">Estirar / Deformar</option>
-      </select>
-    </div>
-
-    <div class="check-row" onclick="document.getElementById('chkFondoBlanco').click()">
-      <input type="checkbox" id="chkFondoBlanco" checked onclick="event.stopPropagation()" onchange="recalcular()">
-      <label for="chkFondoBlanco">Fondo blanco completo (#FFFFFF)</label>
-    </div>
-
-    <div class="input-group">
-      <div class="input-label">
-        <span>Tamaño del producto (escala)</span>
-        <span id="valEscala">100%</span>
-      </div>
-      <input type="range" id="sliderEscala" min="50" max="150" value="100" oninput="cambioEscala()">
-    </div>
-
-    <div class="two-col input-group">
-      <div>
-        <div class="input-label">
-          <span>Posición X</span>
-          <span id="valPosX">0%</span>
-        </div>
-        <input type="range" id="sliderPosX" min="-35" max="35" value="0" oninput="cambioPos()">
-      </div>
-      <div>
-        <div class="input-label">
-          <span>Posición Y</span>
-          <span id="valPosY">0%</span>
-        </div>
-        <input type="range" id="sliderPosY" min="-35" max="35" value="0" oninput="cambioPos()">
-      </div>
-    </div>
-
-    <div class="input-group">
-      <div class="input-label">
-        <span>Calidad</span>
-        <span id="valCalidad">100%</span>
-      </div>
-      <input type="range" id="sliderCalidad" min="50" max="100" value="100" oninput="cambioCalidad()">
-    </div>
-
-    <div class="separator"></div>
-
-    <div class="card-title">3. Vista previa</div>
-    <div class="preview-box">
-      <div class="preview-row">
-        <span class="preview-label">Dimensiones nuevas</span>
-        <span class="preview-val blue" id="pvDimensiones">2350 x 2350 px</span>
-      </div>
-      <div class="preview-row">
-        <span class="preview-label">Escala / Posición</span>
-        <span class="preview-val blue" id="pvEscala">100% · (0%, 0%)</span>
-      </div>
-      <div class="preview-row">
-        <span class="preview-label">Peso original</span>
-        <span class="preview-val" id="pvOriginal">-</span>
-      </div>
-      <div class="preview-row">
-        <span class="preview-label">Peso estimado</span>
-        <span class="preview-val green" id="pvEstimado">-</span>
-      </div>
-      <div class="preview-row">
-        <span class="preview-label">Reducción</span>
-        <span class="preview-val yellow" id="pvReduccion">-</span>
-      </div>
-    </div>
-
-    <div style="margin-top:16px">
-      <button type="button" class="btn btn-primary" id="btnProcesar" onclick="procesar()">
-        Redimensionar y Descargar
-      </button>
-    </div>
-
-    <div class="result-box" id="resultBox">
-      <div class="result-title">Foto lista</div>
-      <div class="result-detail" id="resultDetail"></div>
-      <div class="result-stats">
-        <div class="stat-box"><div class="stat-num" id="statOrig">-</div><div class="stat-label">ORIGINAL</div></div>
-        <div class="stat-box"><div class="stat-num" id="statNew">-</div><div class="stat-label">NUEVA</div></div>
-        <div class="stat-box"><div class="stat-num" id="statSave">-</div><div class="stat-label">AHORRO</div></div>
-      </div>
-    </div>
-
-    <button type="button" class="btn btn-reset" onclick="resetear()">Elegir otra foto</button>
-  </div>
-
+<div class="card">
+<div class="card-title">1 · Cargar foto</div>
+<div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+<div class="drop-icon"></div>
+<div class="drop-text">Toca para elegir foto</div>
+<div class="drop-sub">JPG · PNG · WEBP</div>
+</div>
+<input type="file" id="fileInput" accept="image/*" style="display:none" onchange="cargarFoto(this)">
+<div class="preview-wrap" id="previewWrap">
+<button class="preview-close" onclick="resetear()">&times;</button>
+<img class="preview-img" id="previewImg">
+</div>
 </div>
 
-<canvas id="canvas"></canvas>
+<div class="card hidden" id="panel">
+<div class="card-title">2 · Tamaño del marco</div>
+<div class="quick-row">
+<button class="quick-btn active" onclick="setRapido(800,500,this)">800×500</button>
+<button class="quick-btn" onclick="setRapido(800,400,this)">800×400</button>
+<button class="quick-btn" onclick="setRapido(800,600,this)">800×600</button>
+<button class="quick-btn" onclick="setRapido(600,420,this)">600×420</button>
+</div>
+<div class="two-col">
+<div class="input-group">
+<div class="input-label"><span>Ancho (px)</span></div>
+<input type="number" class="input-field" id="inpAncho" value="800" oninput="actualizar()">
+</div>
+<div class="input-group">
+<div class="input-label"><span>Alto (px)</span></div>
+<input type="number" class="input-field" id="inpAlto" value="500" oninput="actualizar()">
+</div>
+</div>
+
+<div class="card-title" style="margin-top:18px">3 · Ajustar imagen</div>
+
+<div class="input-group">
+<div class="input-label"><span>Tamaño de la foto</span><span id="valEsc">100%</span></div>
+<input type="range" id="rngEsc" min="20" max="200" value="100" oninput="actualizar()">
+</div>
+
+<div class="two-col">
+<div class="input-group">
+<div class="input-label"><span> </span><span id="valX">0%</span></div>
+<input type="range" id="rngX" min="-40" max="40" value="0" oninput="actualizar()">
+</div>
+<div class="input-group">
+<div class="input-label"><span> </span><span id="valY">0%</span></div>
+<input type="range" id="rngY" min="-40" max="40" value="0" oninput="actualizar()">
+</div>
+</div>
+
+<div class="card-title" style="margin-top:18px">4 · Limpiar fondo</div>
+<div class="pencil-row">
+<button class="pencil-btn" id="btnPincel" onclick="togglePincel()"> Pintar blanco</button>
+<button class="pencil-btn" onclick="limpiarPintura()">Deshacer pintura</button>
+</div>
+<div class="input-group" id="tamPincelWrap" style="display:none">
+<div class="input-label"><span>Tamaño del pincel</span><span id="valPin">20px</span></div>
+<input type="range" id="rngPin" min="5" max="60" value="20" oninput="document.getElementById('valPin').textContent=this.value+'px'">
+</div>
+
+<div class="card-title" style="margin-top:18px">5 · Vista previa</div>
+<div class="canvas-wrap" id="canvasWrap">
+<canvas id="cvPreview"></canvas>
+</div>
+
+<div class="weight-box">
+<div class="weight-row"><span class="weight-label">Peso original</span><span class="weight-val" id="pesoOrig">—</span></div>
+<div class="weight-row"><span class="weight-label">Peso estimado</span><span class="weight-val good" id="pesoEst">—</span></div>
+<div class="weight-row"><span class="weight-label">Ahorro</span><span class="weight-val warn" id="pesoAhorro">—</span></div>
+</div>
+
+<div class="card-title" style="margin-top:18px">6 · Calidad y peso</div>
+<div class="input-group">
+<div class="input-label"><span>Calidad (menos = más ligera)</span><span id="valCal">80%</span></div>
+<input type="range" id="rngCal" min="5" max="100" value="80" oninput="actualizar()">
+</div>
+
+<button class="btn btn-main" id="btnGuardar" onclick="guardar()">
+ Descargar foto
+</button>
+<button class="btn btn-sec" onclick="resetear()">Elegir otra foto</button>
+
+<div class="result-box" id="resultBox">
+<div class="result-title"> Foto lista</div>
+<div class="result-detail" id="resultDetail"></div>
+</div>
+
+</div>
+</div>
 
 <script>
-var imgOriginal = null;
-var fileOriginal = 0;
-var calidadActual = 100;
-var escalaActual = 100;
-var posXActual = 0;
-var posYActual = 0;
-var propBloqueada = false;
+var img=null,pesoOriginal=0,pincelActivo=false,pinturas=[];
+var cv=document.getElementById('cvPreview');
+var ctx=cv.getContext('2d');
 
-function formatBytes(b) {
-  if (b < 1024) return b + ' B';
-  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
-  return (b / 1048576).toFixed(2) + ' MB';
-}
+function fmt(b){if(b<1024)return b+' B';if(b<1048576)return(b/1024).toFixed(1)+' KB';return(b/1048576).toFixed(2)+' MB'}
 
-function cargarFoto(input) {
-  var file = input.files[0];
-  if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(e) {
-    imgOriginal = new Image();
-    imgOriginal.onload = function() {
-      fileOriginal = file.size;
-      document.getElementById('previewImg').src = e.target.result;
-      document.getElementById('previewWrap').style.display = 'block';
-      document.getElementById('dropZone').style.display = 'none';
-      document.getElementById('panelAjustes').classList.remove('hidden');
-      document.getElementById('resultBox').style.display = 'none';
-      document.getElementById('pvOriginal').textContent = formatBytes(file.size);
-      recalcular();
+function cargarFoto(input){
+  var f=input.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(e){
+    img=new Image();
+    img.onload=function(){
+      pesoOriginal=f.size;
+      document.getElementById('previewImg').src=e.target.result;
+      document.getElementById('previewWrap').style.display='block';
+      document.getElementById('dropZone').style.display='none';
+      document.getElementById('panel').classList.remove('hidden');
+      document.getElementById('resultBox').style.display='none';
+      document.getElementById('pesoOrig').textContent=fmt(pesoOriginal);
+      pinturas=[];
+      actualizar();
     };
-    imgOriginal.src = e.target.result;
+    img.src=e.target.result;
   };
-  reader.readAsDataURL(file);
+  r.readAsDataURL(f);
 }
 
-function setRapido(w, h, btnEl) {
-  document.getElementById('inputAncho').value = w;
-  document.getElementById('inputAlto').value = h;
-  document.querySelectorAll('.quick-row .quick-btn').forEach(function(b) { b.classList.remove('active'); });
-  if (btnEl) btnEl.classList.add('active');
-  recalcular();
+function setRapido(w,h,btn){
+  document.getElementById('inpAncho').value=w;
+  document.getElementById('inpAlto').value=h;
+  document.querySelectorAll('.quick-btn').forEach(function(b){b.classList.remove('active')});
+  if(btn)btn.classList.add('active');
+  actualizar();
 }
 
-function toggleLock() {
-  propBloqueada = !propBloqueada;
-  var btn = document.getElementById('btnLock');
-  var label = document.getElementById('lockLabel');
-  if (propBloqueada) {
-    btn.classList.add('active');
-    btn.textContent = '';
-    label.textContent = 'Proporción bloqueada';
-    cambioAncho();
-  } else {
-    btn.classList.remove('active');
-    btn.textContent = '';
-    label.textContent = 'Proporción libre';
-  }
+function togglePincel(){
+  pincelActivo=!pincelActivo;
+  var btn=document.getElementById('btnPincel');
+  var wrap=document.getElementById('tamPincelWrap');
+  if(pincelActivo){btn.classList.add('active');wrap.style.display='block';cv.style.cursor='crosshair'}
+  else{btn.classList.remove('active');wrap.style.display='none';cv.style.cursor='default'}
 }
 
-function cambioAncho() {
-  var w = parseInt(document.getElementById('inputAncho').value) || 2350;
-  if (propBloqueada && imgOriginal) {
-    var ratio = imgOriginal.height / imgOriginal.width;
-    document.getElementById('inputAlto').value = Math.round(w * ratio);
-  }
-  recalcular();
+function limpiarPintura(){pinturas=[];actualizar()}
+
+function actualizar(){
+  if(!img)return;
+  var w=parseInt(document.getElementById('inpAncho').value)||800;
+  var h=parseInt(document.getElementById('inpAlto').value)||500;
+  var esc=parseInt(document.getElementById('rngEsc').value);
+  var px=parseInt(document.getElementById('rngX').value);
+  var py=parseInt(document.getElementById('rngY').value);
+  var cal=parseInt(document.getElementById('rngCal').value);
+
+  document.getElementById('valEsc').textContent=esc+'%';
+  document.getElementById('valX').textContent=(px>0?'+':'')+px+'%';
+  document.getElementById('valY').textContent=(py>0?'+':'')+py+'%';
+  document.getElementById('valCal').textContent=cal+'%';
+
+  cv.width=w;cv.height=h;
+  ctx.fillStyle='#FFFFFF';
+  ctx.fillRect(0,0,w,h);
+  ctx.imageSmoothingEnabled=true;
+  ctx.imageSmoothingQuality='high';
+
+  var s=Math.min(w/img.width,h/img.height)*(esc/100);
+  var nw=img.width*s,nh=img.height*s;
+  var dx=(w-nw)/2+(w*(px/100));
+  var dy=(h-nh)/2+(h*(py/100));
+  ctx.drawImage(img,dx,dy,nw,nh);
+
+  pinturas.forEach(function(p){
+    ctx.fillStyle='#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  document.getElementById('canvasWrap').style.display='block';
+
+  cv.toBlob(function(blob){
+    if(!blob)return;
+    document.getElementById('pesoEst').textContent='~'+fmt(blob.size);
+    var ahorro=Math.round((1-blob.size/pesoOriginal)*100);
+    if(ahorro<0)ahorro=0;
+    document.getElementById('pesoAhorro').textContent='-'+ahorro+'%';
+    var el=document.getElementById('pesoEst');
+    el.className='weight-val '+(blob.size<50000?'good':'warn');
+  },'image/jpeg',cal/100);
 }
 
-function cambioAlto() {
-  var h = parseInt(document.getElementById('inputAlto').value) || 2350;
-  if (propBloqueada && imgOriginal) {
-    var ratio = imgOriginal.width / imgOriginal.height;
-    document.getElementById('inputAncho').value = Math.round(h * ratio);
-  }
-  recalcular();
-}
+function guardar(){
+  if(!img)return;
+  var btn=document.getElementById('btnGuardar');
+  btn.innerHTML='<span class="spinner"></span> Guardando...';
+  btn.disabled=true;
 
-function cambioEscala() {
-  escalaActual = parseInt(document.getElementById('sliderEscala').value);
-  document.getElementById('valEscala').textContent = escalaActual + '%';
-  recalcular();
-}
-
-function cambioPos() {
-  posXActual = parseInt(document.getElementById('sliderPosX').value);
-  posYActual = parseInt(document.getElementById('sliderPosY').value);
-  document.getElementById('valPosX').textContent = (posXActual > 0 ? '+' : '') + posXActual + '%';
-  document.getElementById('valPosY').textContent = (posYActual > 0 ? '+' : '') + posYActual + '%';
-  recalcular();
-}
-
-function cambioCalidad() {
-  calidadActual = parseInt(document.getElementById('sliderCalidad').value);
-  document.getElementById('valCalidad').textContent = calidadActual + '%';
-  recalcular();
-}
-
-function recalcular() {
-  var w = parseInt(document.getElementById('inputAncho').value) || 2350;
-  var h = parseInt(document.getElementById('inputAlto').value) || 2350;
-  document.getElementById('pvDimensiones').textContent = w + ' x ' + h + ' px';
-  document.getElementById('pvEscala').textContent = escalaActual + '% · (' + posXActual + '%, ' + posYActual + '%)';
-  if (!imgOriginal || !fileOriginal) return;
-  var pesoEstimado = fileOriginal * (w * h) / (imgOriginal.width * imgOriginal.height) * (calidadActual / 100);
-  if (pesoEstimado < 1000) pesoEstimado = w * h * 0.1;
-  document.getElementById('pvEstimado').textContent = '~' + formatBytes(Math.round(pesoEstimado));
-  var reduccion = Math.round((1 - pesoEstimado / fileOriginal) * 100);
-  if (reduccion < 0) reduccion = 0;
-  if (reduccion > 99) reduccion = 99;
-  document.getElementById('pvReduccion').textContent = '-' + reduccion + '%';
-}
-
-function procesar() {
-  if (!imgOriginal) return;
-  var btn = document.getElementById('btnProcesar');
-  btn.innerHTML = '<span class="spinner"></span> Procesando...';
-  btn.disabled = true;
-
-  setTimeout(function() {
-    var canvas = document.getElementById('canvas');
-    var ctx = canvas.getContext('2d');
-    var w = parseInt(document.getElementById('inputAncho').value) || 2350;
-    var h = parseInt(document.getElementById('inputAlto').value) || 2350;
-    var modo = document.getElementById('selectModo').value;
-    var fondoBlanco = document.getElementById('chkFondoBlanco').checked;
-
-    canvas.width = w;
-    canvas.height = h;
-    ctx.clearRect(0, 0, w, h);
-
-    if (fondoBlanco) {
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, w, h);
-    }
-
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-
-    if (modo === 'fit') {
-      var scale = Math.min(w / imgOriginal.width, h / imgOriginal.height) * (escalaActual / 100);
-      var nw = imgOriginal.width * scale;
-      var nh = imgOriginal.height * scale;
-      var dx = (w - nw) / 2 + (w * (posXActual / 100));
-      var dy = (h - nh) / 2 + (h * (posYActual / 100));
-      ctx.drawImage(imgOriginal, dx, dy, nw, nh);
-    } else {
-      ctx.drawImage(imgOriginal, 0, 0, w, h);
-    }
-
-    canvas.toBlob(function(blob) {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'foto_' + w + 'x' + h + '_esc' + escalaActual + '_' + Date.now() + '.jpg';
+  setTimeout(function(){
+    var w=cv.width,h=cv.height;
+    var cal=parseInt(document.getElementById('rngCal').value);
+    cv.toBlob(function(blob){
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='duava_'+w+'x'+h+'_'+Date.now()+'.jpg';
       a.click();
       URL.revokeObjectURL(a.href);
-
-      var ahorro = Math.round((1 - blob.size / fileOriginal) * 100);
-      if (ahorro < 0) ahorro = 0;
-
-      document.getElementById('statOrig').textContent = formatBytes(fileOriginal);
-      document.getElementById('statNew').textContent = formatBytes(blob.size);
-      document.getElementById('statSave').textContent = '-' + ahorro + '%';
-      document.getElementById('resultDetail').textContent = w + ' x ' + h + ' px | Escala ' + escalaActual + '% | ' + calidadActual + '% calidad';
-      document.getElementById('resultBox').style.display = 'block';
-
-      btn.innerHTML = 'Redimensionar y Descargar';
-      btn.disabled = false;
-    }, 'image/jpeg', calidadActual / 100);
-  }, 150);
+      document.getElementById('resultDetail').textContent=w+'×'+h+' px · '+fmt(blob.size)+' · Calidad '+cal+'%';
+      document.getElementById('resultBox').style.display='block';
+      btn.innerHTML=' Descargar foto';
+      btn.disabled=false;
+    },'image/jpeg',cal/100);
+  },100);
 }
 
-function resetear() {
-  imgOriginal = null;
-  fileOriginal = 0;
-  document.getElementById('fileInput').value = '';
-  document.getElementById('dropZone').style.display = 'block';
-  document.getElementById('previewWrap').style.display = 'none';
-  document.getElementById('panelAjustes').classList.add('hidden');
-  document.getElementById('resultBox').style.display = 'none';
-  document.getElementById('sliderCalidad').value = 100;
-  calidadActual = 100;
-  document.getElementById('valCalidad').textContent = '100%';
-  document.getElementById('sliderEscala').value = 100;
-  escalaActual = 100;
-  document.getElementById('valEscala').textContent = '100%';
-  document.getElementById('sliderPosX').value = 0;
-  document.getElementById('sliderPosY').value = 0;
-  posXActual = 0;
-  posYActual = 0;
-  document.getElementById('valPosX').textContent = '0%';
-  document.getElementById('valPosY').textContent = '0%';
-  document.getElementById('chkFondoBlanco').checked = true;
-  document.getElementById('inputAncho').value = 2350;
-  document.getElementById('inputAlto').value = 2350;
-  propBloqueada = false;
-  document.getElementById('btnLock').classList.remove('active');
-  document.getElementById('btnLock').textContent = '';
-  document.getElementById('lockLabel').textContent = 'Proporción libre';
-  document.querySelectorAll('.quick-row .quick-btn').forEach(function(b, idx) {
-    b.classList.toggle('active', idx === 1);
-  });
+function resetear(){
+  img=null;pesoOriginal=0;pinturas=[];pincelActivo=false;
+  document.getElementById('fileInput').value='';
+  document.getElementById('dropZone').style.display='block';
+  document.getElementById('previewWrap').style.display='none';
+  document.getElementById('panel').classList.add('hidden');
+  document.getElementById('resultBox').style.display='none';
+  document.getElementById('canvasWrap').style.display='none';
+  document.getElementById('btnPincel').classList.remove('active');
+  document.getElementById('tamPincelWrap').style.display='none';
+  document.getElementById('rngEsc').value=100;
+  document.getElementById('rngX').value=0;
+  document.getElementById('rngY').value=0;
+  document.getElementById('rngCal').value=80;
+  document.getElementById('valEsc').textContent='100%';
+  document.getElementById('valX').textContent='0%';
+  document.getElementById('valY').textContent='0%';
+  document.getElementById('valCal').textContent='80%';
+  document.querySelectorAll('.quick-btn').forEach(function(b,i){b.classList.toggle('active',i===0)});
+}
+
+/* Pincel blanco */
+var pintando=false;
+cv.addEventListener('touchstart',function(e){
+  if(!pincelActivo)return;
+  e.preventDefault();pintando=true;
+  pintarEn(e.touches[0]);
+},{passive:false});
+cv.addEventListener('touchmove',function(e){
+  if(!pincelActivo||!pintando)return;
+  e.preventDefault();
+  pintarEn(e.touches[0]);
+},{passive:false});
+cv.addEventListener('touchend',function(){pintando=false});
+
+cv.addEventListener('mousedown',function(e){
+  if(!pincelActivo)return;
+  pintando=true;pintarEn(e);
+});
+cv.addEventListener('mousemove',function(e){
+  if(!pincelActivo||!pintando)return;
+  pintarEn(e);
+});
+cv.addEventListener('mouseup',function(){pintando=false});
+
+function pintarEn(e){
+  var rect=cv.getBoundingClientRect();
+  var scaleX=cv.width/rect.width;
+  var scaleY=cv.height/rect.height;
+  var x=(e.clientX-rect.left)*scaleX;
+  var y=(e.clientY-rect.top)*scaleY;
+  var r=parseInt(document.getElementById('rngPin').value)*(scaleX/2);
+  pinturas.push({x:x,y:y,r:r});
+  actualizar();
 }
 </script>
 </body>
