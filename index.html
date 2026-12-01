@@ -57,7 +57,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 .btn-main{background:#8B7355;color:#fff}
 .btn-main:disabled{background:#D4C5B2;color:#B5AFA8;cursor:not-allowed}
 .btn-sec{background:#fff;color:#8B7355;border:1.5px solid #D4C5B2;margin-top:8px;font-size:.88rem}
-.btn-white{background:#fff;color:#8B7355;border:2px solid #8B7355}
 
 .weight-box{background:#FAF8F5;border:1.5px solid #E8DDD0;border-radius:12px;padding:14px;margin:12px 0}
 .weight-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
@@ -84,17 +83,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 
 <div class="header">
 <h1>DUAVA Foto</h1>
-<p>Editor de fotos para catálogo</p>
+<p>Editor de fotos para cat&aacute;logo</p>
 </div>
 
 <div class="container">
 
 <div class="card">
-<div class="card-title">1 · Cargar foto</div>
+<div class="card-title">1 &middot; Cargar foto</div>
 <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
 <div class="drop-icon"></div>
 <div class="drop-text">Toca para elegir foto</div>
-<div class="drop-sub">JPG · PNG · WEBP</div>
+<div class="drop-sub">JPG &middot; PNG &middot; WEBP</div>
 </div>
 <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="cargarFoto(this)">
 <div class="preview-wrap" id="previewWrap">
@@ -104,12 +103,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 </div>
 
 <div class="card hidden" id="panel">
-<div class="card-title">2 · Tamaño del marco</div>
+<div class="card-title">2 &middot; Tama&ntilde;o del marco</div>
 <div class="quick-row">
-<button class="quick-btn active" onclick="setRapido(800,500,this)">800×500</button>
-<button class="quick-btn" onclick="setRapido(800,400,this)">800×400</button>
-<button class="quick-btn" onclick="setRapido(800,600,this)">800×600</button>
-<button class="quick-btn" onclick="setRapido(600,420,this)">600×420</button>
+<button class="quick-btn active" onclick="setRapido(800,500,this)">800&times;500</button>
+<button class="quick-btn" onclick="setRapido(800,400,this)">800&times;400</button>
+<button class="quick-btn" onclick="setRapido(800,600,this)">800&times;600</button>
+<button class="quick-btn" onclick="setRapido(600,420,this)">600&times;420</button>
 </div>
 <div class="two-col">
 <div class="input-group">
@@ -122,48 +121,48 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 </div>
 </div>
 
-<div class="card-title" style="margin-top:18px">3 · Ajustar imagen</div>
+<div class="card-title" style="margin-top:18px">3 &middot; Ajustar imagen</div>
 
 <div class="input-group">
-<div class="input-label"><span>Tamaño de la foto</span><span id="valEsc">100%</span></div>
+<div class="input-label"><span>Tama&ntilde;o de la foto</span><span id="valEsc">100%</span></div>
 <input type="range" id="rngEsc" min="20" max="200" value="100" oninput="actualizar()">
 </div>
 
 <div class="two-col">
 <div class="input-group">
-<div class="input-label"><span> </span><span id="valX">0%</span></div>
+<div class="input-label"><span>&larr; &rarr;</span><span id="valX">0%</span></div>
 <input type="range" id="rngX" min="-40" max="40" value="0" oninput="actualizar()">
 </div>
 <div class="input-group">
-<div class="input-label"><span> </span><span id="valY">0%</span></div>
+<div class="input-label"><span>&uarr; &darr;</span><span id="valY">0%</span></div>
 <input type="range" id="rngY" min="-40" max="40" value="0" oninput="actualizar()">
 </div>
 </div>
 
-<div class="card-title" style="margin-top:18px">4 · Limpiar fondo</div>
+<div class="card-title" style="margin-top:18px">4 &middot; Limpiar fondo</div>
 <div class="pencil-row">
 <button class="pencil-btn" id="btnPincel" onclick="togglePincel()"> Pintar blanco</button>
 <button class="pencil-btn" onclick="limpiarPintura()">Deshacer pintura</button>
 </div>
 <div class="input-group" id="tamPincelWrap" style="display:none">
-<div class="input-label"><span>Tamaño del pincel</span><span id="valPin">20px</span></div>
+<div class="input-label"><span>Tama&ntilde;o del pincel</span><span id="valPin">20px</span></div>
 <input type="range" id="rngPin" min="5" max="60" value="20" oninput="document.getElementById('valPin').textContent=this.value+'px'">
 </div>
 
-<div class="card-title" style="margin-top:18px">5 · Vista previa</div>
+<div class="card-title" style="margin-top:18px">5 &middot; Vista previa</div>
 <div class="canvas-wrap" id="canvasWrap">
 <canvas id="cvPreview"></canvas>
 </div>
 
 <div class="weight-box">
-<div class="weight-row"><span class="weight-label">Peso original</span><span class="weight-val" id="pesoOrig">—</span></div>
-<div class="weight-row"><span class="weight-label">Peso estimado</span><span class="weight-val good" id="pesoEst">—</span></div>
-<div class="weight-row"><span class="weight-label">Ahorro</span><span class="weight-val warn" id="pesoAhorro">—</span></div>
+<div class="weight-row"><span class="weight-label">Peso original</span><span class="weight-val" id="pesoOrig">&mdash;</span></div>
+<div class="weight-row"><span class="weight-label">Peso estimado</span><span class="weight-val good" id="pesoEst">&mdash;</span></div>
+<div class="weight-row"><span class="weight-label">Ahorro</span><span class="weight-val warn" id="pesoAhorro">&mdash;</span></div>
 </div>
 
-<div class="card-title" style="margin-top:18px">6 · Calidad y peso</div>
+<div class="card-title" style="margin-top:18px">6 &middot; Calidad y peso</div>
 <div class="input-group">
-<div class="input-label"><span>Calidad (menos = más ligera)</span><span id="valCal">80%</span></div>
+<div class="input-label"><span>Calidad (menos = m&aacute;s ligera)</span><span id="valCal">80%</span></div>
 <input type="range" id="rngCal" min="5" max="100" value="80" oninput="actualizar()">
 </div>
 
@@ -264,9 +263,11 @@ function actualizar(){
   cv.toBlob(function(blob){
     if(!blob)return;
     document.getElementById('pesoEst').textContent='~'+fmt(blob.size);
-    var ahorro=Math.round((1-blob.size/pesoOriginal)*100);
-    if(ahorro<0)ahorro=0;
-    document.getElementById('pesoAhorro').textContent='-'+ahorro+'%';
+    var diff=Math.round((blob.size-pesoOriginal)/pesoOriginal*100);
+    var elAhorro=document.getElementById('pesoAhorro');
+    if(diff<0){elAhorro.textContent=diff+'%';elAhorro.className='weight-val good'}
+    else if(diff>0){elAhorro.textContent='+'+diff+'%';elAhorro.className='weight-val warn'}
+    else{elAhorro.textContent='0%';elAhorro.className='weight-val'}
     var el=document.getElementById('pesoEst');
     el.className='weight-val '+(blob.size<50000?'good':'warn');
   },'image/jpeg',cal/100);
@@ -287,7 +288,7 @@ function guardar(){
       a.download='duava_'+w+'x'+h+'_'+Date.now()+'.jpg';
       a.click();
       URL.revokeObjectURL(a.href);
-      document.getElementById('resultDetail').textContent=w+'×'+h+' px · '+fmt(blob.size)+' · Calidad '+cal+'%';
+      document.getElementById('resultDetail').textContent=w+'&times;'+h+' px &middot; '+fmt(blob.size)+' &middot; Calidad '+cal+'%';
       document.getElementById('resultBox').style.display='block';
       btn.innerHTML=' Descargar foto';
       btn.disabled=false;
@@ -316,7 +317,6 @@ function resetear(){
   document.querySelectorAll('.quick-btn').forEach(function(b,i){b.classList.toggle('active',i===0)});
 }
 
-/* Pincel blanco */
 var pintando=false;
 cv.addEventListener('touchstart',function(e){
   if(!pincelActivo)return;
